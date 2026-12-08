@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sahil Arora — Aspiring Cloud & DevOps Engineer</title>
+<meta name="claude:search" content="A personal portfolio for Sahil Arora, a BCA graduate aiming for a cloud computing and DevOps engineering career. Features a working Linux-style terminal in the hero, hands-on cloud projects, a skills list and a learning roadmap. Dark navy with blue and yellow accents. Similar to a DevOps or cloud engineer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#0b1020; --surface:#121a33; --line:#25305a; --text:#e8ecf8; --muted:#97a1c4;
+  --blue:#5b9bd5; --yellow:#ffd43b; --green:#7ee0a1; --red:#ff7a8a;
+  --term:#070b17;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    color-scheme:light;
+    --bg:#f7f5ee; --surface:#ffffff; --line:#d9d5c4; --text:#14192e; --muted:#555d7c;
+    --blue:#2b5f94; --yellow:#b88700; --green:#1f7a4a; --red:#b3283c; --term:#101730;
+  }
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f7f5ee; --surface:#ffffff; --line:#d9d5c4; --text:#14192e; --muted:#555d7c;
+  --blue:#2b5f94; --yellow:#b88700; --green:#1f7a4a; --red:#b3283c; --term:#101730;
+}
+:root[data-theme="dark"]{color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.05rem/1.65 var(--display);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+header.nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0}
+.logo{font:600 1rem var(--mono);text-decoration:none}
+.logo b{color:var(--yellow)}
+nav a{margin-left:1.4rem;text-decoration:none;color:var(--muted);font-size:.95rem}
+nav a:hover{color:var(--text)}
+nav button{margin-left:1.4rem;background:none;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:.25rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:2.5rem;align-items:center;padding:3rem 0 5rem}
+h1{font:800 clamp(2.6rem,6vw,4.6rem)/1 var(--display);letter-spacing:-.035em;margin:0 0 1.2rem}
+h1 span{display:block;color:var(--muted);font-weight:400}
+.lede{color:var(--muted);max-width:34ch;margin:0 0 1.6rem}
+.cta{display:inline-block;background:var(--yellow);color:#14192e;font-weight:600;padding:.7rem 1.3rem;border-radius:10px;text-decoration:none}
+.cta.ghost{background:none;color:var(--text);border:1px solid var(--line);margin-left:.5rem}
+
+.term{background:var(--term);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);font:400 .88rem/1.6 var(--mono);color:#e8ecf8}
+.bar{display:flex;gap:.45rem;align-items:center;padding:.7rem .9rem;border-bottom:1px solid #25305a;color:#97a1c4;font-size:.78rem}
+.bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}
+.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:.5rem}
+#out{height:300px;overflow-y:auto;padding:1rem;white-space:pre-wrap;word-break:break-word}
+#out .p{color:#ffd43b}#out .k{color:#5b9bd5}#out .s{color:#7ee0a1}#out .e{color:#ff7a8a}#out .d{color:#97a1c4}
+.line{display:flex;gap:.5rem;padding:.7rem 1rem;border-top:1px solid #25305a}
+.line label{color:#ffd43b}
+#in{flex:1;background:none;border:0;color:inherit;font:inherit;min-width:0}
+#in:focus-visible{outline:none}
+.line:focus-within{box-shadow:inset 0 -2px 0 #ffd43b}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1rem 1rem}
+.chips button{background:#121a33;color:#97a1c4;border:1px solid #25305a;border-radius:6px;font:inherit;font-size:.78rem;padding:.2rem .55rem;cursor:pointer}
+.chips button:hover{color:#ffd43b;border-color:#ffd43b}
+
+section{padding:4.5rem 0;border-top:1px solid var(--line)}
+h2{font:800 clamp(1.8rem,3.4vw,2.6rem)/1.1 var(--display);letter-spacing:-.025em;margin:0 0 2rem}
+.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.proj{grid-column:span 6;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.5rem;display:flex;flex-direction:column;gap:.7rem}
+.proj.big{grid-column:span 12;display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem}
+.proj h3{margin:0;font:600 1.3rem var(--display)}
+.proj p{margin:0;color:var(--muted)}
+.proj pre{margin:0;background:var(--term);color:#e8ecf8;border-radius:10px;padding:1rem;font:400 .8rem/1.55 var(--mono);overflow-x:auto}
+.proj pre .k{color:#5b9bd5}.proj pre .s{color:#7ee0a1}.proj pre .c{color:#97a1c4}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto}
+.tags span{font:400 .75rem var(--mono);color:var(--blue);border:1px solid var(--line);border-radius:6px;padding:.1rem .5rem}
+.proj a.more{font-weight:600;color:var(--yellow);text-decoration:none}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2rem}
+.skills h3{font:600 1.05rem var(--display);margin:0 0 .6rem;color:var(--yellow)}
+.skills ul{list-style:none;margin:0;padding:0;font:400 .9rem/2 var(--mono);color:var(--muted)}
+.skills li::before{content:"+ ";color:var(--blue)}
+
+.tl{border-left:2px solid var(--line);margin-left:.4rem;padding-left:1.5rem}
+.tl article{position:relative;margin-bottom:2rem;max-width:62ch}
+.tl article::before{content:"";position:absolute;left:calc(-1.5rem - 7px);top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--yellow);border:2px solid var(--bg)}
+.tl h3{margin:0;font:600 1.15rem var(--display)}
+.tl time{font:400 .8rem var(--mono);color:var(--muted)}
+.tl p{margin:.3rem 0 0;color:var(--muted)}
+
+.contact{text-align:left}
+.contact a.big{font:800 clamp(1.6rem,4.5vw,3.2rem)/1.1 var(--display);letter-spacing:-.03em;text-decoration:none;border-bottom:3px solid var(--yellow)}
+.links{display:flex;gap:1.5rem;margin-top:2rem;font:400 .9rem var(--mono)}
+.links a{color:var(--muted)}
+footer{padding:2rem 0 3rem;color:var(--muted);font:400 .8rem var(--mono)}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:1.5rem}
+  .proj,.proj.big{grid-column:span 12;display:flex}
+  nav a{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="#top">sahil<b>.cloud</b></a>
+    <nav>
+      <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+      <button id="theme" type="button" aria-label="Toggle light or dark theme">Theme</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Sahil Arora<span>Cloud and DevOps, built from the ground up.</span></h1>
+        <p class="lede">BCA graduate learning to automate, containerize and deploy on the cloud. Try the terminal on the right — it’s live.</p>
+        <a class="cta" href="#projects">See my projects</a><a class="cta ghost" href="#contact">Get in touch</a>
+      </div>
+
+      <div class="term" role="region" aria-label="Interactive terminal">
+        <div class="bar"><i></i><i></i><i></i><span>sahil@cloud: ~</span></div>
+        <div id="out" aria-live="polite"></div>
+        <div class="line"><label for="in">$</label><input id="in" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="type help and press Enter"></div>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+
+    <section id="projects">
+      <h2>Hands-on projects</h2>
+      <div class="cols">
+        <article class="proj big">
+          <div>
+            <h3>CI/CD pipeline with Jenkins and Docker</h3>
+            <p>Every push to GitHub triggers a build, runs tests, packages the app into a Docker image and deploys it to an AWS EC2 server automatically.</p>
+            <div class="tags" style="margin-top:1rem"><span>Jenkins</span><span>Docker</span><span>GitHub</span><span>AWS EC2</span></div>
+          </div>
+<pre><span class="k">pipeline</span> {
+  <span class="k">stages</span> {
+    <span class="k">stage</span>(<span class="s">'Test'</span>)   { sh <span class="s">'pytest'</span> }
+    <span class="k">stage</span>(<span class="s">'Build'</span>)  { sh <span class="s">'docker build -t app .'</span> }
+    <span class="k">stage</span>(<span class="s">'Deploy'</span>) { sh <span class="s">'./deploy.sh'</span> }
+  }
+}</pre>
+        </article>
+        <article class="proj">
+          <h3>AWS infrastructure with Terraform</h3>
+          <p>A VPC, public and private subnets, a security group and an EC2 instance, all created and destroyed with a single command.</p>
+          <div class="tags"><span>Terraform</span><span>AWS VPC</span><span>IAM</span></div>
+        </article>
+        <article class="proj">
+          <h3>Containerized app on Kubernetes</h3>
+          <p>A Python web app packaged with Docker and run on Kubernetes with multiple replicas, a service and a rolling update.</p>
+          <div class="tags"><span>Kubernetes</span><span>Docker</span><span>Python</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills and tools</h2>
+      <div class="skills">
+        <div><h3>Cloud</h3><ul><li>AWS EC2, S3, IAM</li><li>VPC and networking</li><li>Azure basics</li></ul></div>
+        <div><h3>Containers</h3><ul><li>Docker</li><li>Kubernetes</li><li>Docker Compose</li></ul></div>
+        <div><h3>Automation</h3><ul><li>Terraform</li><li>Jenkins</li><li>GitHub Actions</li><li>Ansible</li></ul></div>
+        <div><h3>Foundations</h3><ul><li>Linux</li><li>Bash and Python</li><li>Git</li><li>Computer networks</li></ul></div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <h2>My journey</h2>
+      <div class="tl">
+        <article><h3>Bachelor of Computer Applications</h3><time>Graduated</time><p>Built a base in programming, databases, operating systems and networking.</p></article>
+        <article><h3>Learning Cloud and DevOps</h3><time>Now</time><p>Practicing daily on Linux, AWS, Docker, Kubernetes and Terraform, and building projects to prove it.</p></article>
+        <article><h3>AWS certification</h3><time>Next</time><p>Preparing for AWS Cloud Practitioner, then Solutions Architect Associate.</p></article>
+        <article><h3>First DevOps or cloud role</h3><time>Goal</time><p>Looking for a junior position or internship where I can keep systems reliable and automate the boring parts.</p></article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Let’s talk</h2>
+      <a class="big" href="mailto:sahil@example.com">sahil@example.com</a>
+      <div class="links"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Resume (PDF)</a></div>
+    </section>
+  </main>
+  <footer>© 2026 Sahil Arora.</footer>
+</div>
+
+<script>
+(function(){
+  var out=document.getElementById('out'),inp=document.getElementById('in'),chips=document.getElementById('chips');
+  var hist=[],hi=0;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function print(html){out.insertAdjacentHTML('beforeend',html+'\n');out.scrollTop=out.scrollHeight}
+  var cmds={
+    help:function(){return '<span class="d">Available commands:</span>\n  whoami\n  skills\n  projects\n  learning\n  contact\n  theme\n  clear'},
+    whoami:function(){return 'name   : <span class="s">Sahil Arora</span>\neducation: <span class="s">BCA (Bachelor of Computer Applications)</span>\ngoal   : <span class="s">Cloud computing and DevOps engineer</span>\nstatus : <span class="s">learning, building, open to junior roles</span>'},
+    skills:function(){return 'cloud      <span class="d">:</span> AWS (EC2, S3, IAM, VPC)\ncontainers <span class="d">:</span> Docker, Kubernetes\nautomation <span class="d">:</span> Terraform, Jenkins, Ansible\nbasics     <span class="d">:</span> Linux, Bash, Python, Git'},
+    projects:function(){setTimeout(function(){document.getElementById('projects').scrollIntoView()},600);return '1. CI/CD pipeline (Jenkins + Docker)\n2. AWS infrastructure (Terraform)\n3. App on Kubernetes\n<span class="d">Scrolling to projects…</span>'},
+    learning:function(){return '<span class="s">[x]</span> Linux and networking\n<span class="s">[x]</span> Docker basics\n<span class="p">[~]</span> Kubernetes and Terraform\n<span class="d">[ ]</span> AWS certification'},
+    contact:function(){return 'email  : <span class="s">sahil@example.com</span>\ngithub : <span class="s">github.com/your-handle</span>'},
+    theme:function(){toggle();return '<span class="d">Theme switched.</span>'},
+    clear:function(){out.innerHTML='';return null}
+  };
+  function run(raw){
+    var c=raw.trim();if(!c)return;
+    print('<span class="p">$</span> '+esc(c));
+    var name=c.replace(/\(\s*\)\s*$/,'').toLowerCase();if(name==='about')name='whoami';
+    if(cmds[name]){var r=cmds[name]();if(r)print(r)}
+    else if(/^echo /.test(c)){print(esc(c.slice(5)))}
+    else{print('<span class="e">bash: '+esc(name)+': command not found</span>\n<span class="d">Type help to see what works.</span>')}
+  }
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){hist.push(inp.value);hi=hist.length;run(inp.value);inp.value=''}
+    else if(e.key==='ArrowUp'&&hi>0){hi--;inp.value=hist[hi];e.preventDefault()}
+    else if(e.key==='ArrowDown'){hi=Math.min(hi+1,hist.length);inp.value=hist[hi]||'';e.preventDefault()}
+  });
+  ['whoami','skills','projects','learning','contact'].forEach(function(c){
+    var b=document.createElement('button');b.type='button';b.textContent=c;
+    b.onclick=function(){run(c)};chips.appendChild(b);
+  });
+  function toggle(){
+    var r=document.documentElement,dark=r.getAttribute('data-theme')?r.getAttribute('data-theme')==='dark':!matchMedia('(prefers-color-scheme:light)').matches;
+    r.setAttribute('data-theme',dark?'light':'dark');
+  }
+  document.getElementById('theme').onclick=toggle;
+  print('<span class="d">Welcome. Type help to see commands.</span>');
+  run('whoami');
+})();
+</script>
+</body>
+</html>
